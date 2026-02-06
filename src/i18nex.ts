@@ -1,28 +1,24 @@
-import i18next from 'i18next';
-import { initReactI18next } from 'react-i18next';
+import i18next from 'i18next'
 
-// Импортируем JSON напрямую (Webpack сам превратит их в объекты)
-import ruTranslation from './../public/Ru/translation.json'
-import uzTranslation from './../public/Uz/translation.json'
+import ru from './../public/Ru/translation.json'
+import uz from './../public/Uz/translation.json'
 
 
-i18next
-  .use(initReactI18next)
-  .init({
-    resources: {
-      ru: {
-        translation: ruTranslation
-      },
-      uz: {
-        translation: uzTranslation
-      }
-    },
-    lng: 'uz', // начальный язык
+import { initReactI18next } from 'react-i18next'
+
+i18next.use(initReactI18next).init({
     fallbackLng: 'uz',
     debug: true,
+    resources: {
+        ru: {
+            translation: ru
+        },
+        uz: {
+            translation: uz
+        }
+    },
     interpolation: {
-      escapeValue: false
+        escapeValue: false
     }
-  });
-
-export default i18next;
+})
+export default i18next
